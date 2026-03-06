@@ -53,7 +53,7 @@ cd ~/$your_ws/src/ros_motion_planning/3rd
 conan install . -if build --build=missing
 ```
 
-**提示：**该命令会自动读取目录下的 `conanfile.txt`，一键配置好 OSQP 等所需的特定版本依赖。
+**提示**：该命令会自动读取目录下的 `conanfile.txt`，一键配置好 OSQP 等所需的特定版本依赖。
 
 4. 安装 glog
 
@@ -95,7 +95,7 @@ colcon build --packages-select mpc_controller
   source ~/$your_ws/install/setup.bash && ros2 launch rmu_gazebo_simulator bringup_sim.launch.py
   ```
 
-**提示：**Gazebo 启动后，记得点击窗口左下角的**橙色开始符号**（“▷”）。点击开始后导航相关节点、服务器才会启动，否则 RViz 终端中会报 tf 树断裂、服务器不存在等错误。
+**提示**：Gazebo 启动后，记得点击窗口左下角的**橙色开始符号**（“▷”）。点击开始后导航相关节点、服务器才会启动，否则 RViz 终端中会报 tf 树断裂、服务器不存在等错误。
 
 - 再启动 RViz
 
@@ -103,7 +103,7 @@ colcon build --packages-select mpc_controller
   source ~/$your_ws/install/setup.bash && ros2 launch pb2025_nav_bringup rm_navigation_simulation_launch.py world:=rmuc_2025 slam:=False use_sim_time:=true
   ```
 
-  **提示：**要在 RViz 中 看到局部路径，请将局部路径的话题改为：
+  **提示**：要在 RViz 中 看到局部路径，请将局部路径的话题改为：
 
   ```
   /red_standard_robot1/FollowPath/mpc_trajectory
@@ -116,3 +116,4 @@ colcon build --packages-select mpc_controller
   ```
 
   
+
