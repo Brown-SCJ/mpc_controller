@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>common</name>
+  <version>2.0.0</version>
+  <description>Common utilities for ROS2</description>
+  <maintainer email="913982779@qq.com">winter</maintainer>
+  <license>TODO</license>
+
+  <!-- 构建工具：catkin → ament_cmake -->
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- 依赖项：基于原文件 + 新发现的依赖 -->
+  
+  <!-- 原ROS1依赖映射 -->
+  <depend>tf2_ros</depend>           <!-- 原tf2_ros，ROS2中仍存在 -->
+  <depend>tf2_msgs</depend>          <!-- 原tf2_msgs -->
+  
+  <!-- 新发现的依赖（CMakeLists.txt需要） -->
+  <depend>geometry_msgs</depend>     <!-- 几何消息 -->
+  <depend>visualization_msgs</depend> <!-- 可视化消息 -->
+  <depend>nav2_costmap_2d</depend>   <!-- 代价地图（ROS2中是nav2_costmap_2d） -->
+  
+  <!-- 数学库 -->
+  <depend>eigen</depend>             <!-- Eigen3，ROS2中通过eigen包提供 -->
+
+  <!-- 导出：明确构建类型 -->
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
+

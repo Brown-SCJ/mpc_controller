@@ -1,0 +1,9 @@
+<library path="mpc_controller_lib">
+  <class
+    type="rmp::controller::MPCController"
+    base_class_type="nav2_core::Controller">
+    <description>
+      MPC Controller for ROS2 navigation.
+    </description>
+  </class>
+</library>

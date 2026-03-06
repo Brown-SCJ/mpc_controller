@@ -1,0 +1,23 @@
+# 编译产物
+build/
+install/
+log/
+*.o
+*.a
+*.so
+*.dylib
+CMakeCache.txt
+CMakeFiles/
+
+# 编辑器与系统临时文件
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Conan generated files
+3rd/Find*.cmake
+3rd/conanbuildinfo.*
+3rd/conan.lock
+3rd/graph_info.json

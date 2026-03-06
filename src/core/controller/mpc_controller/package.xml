@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<package format="3">  <!-- 明确要求format 3 -->
+
+  <name>mpc_controller</name>
+  <version>2.0.0</version>  <!-- 版本升级，表明ROS2版本 -->
+  <description>MPC Controller for ROS2 Nav2</description>
+  <maintainer email="teresa@todo.todo">teresa</maintainer>
+  <license>BSD-3-Clause</license>
+
+  <!-- 构建工具：明确使用ament_cmake -->
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- 核心ROS2依赖：与原ROS1代码一一对应 -->
+  <depend>rclcpp</depend>                     <!-- 原roscpp -->
+  <depend>nav2_core</depend>                 <!-- 原nav_core -->
+  <depend>pluginlib</depend>                 <!-- 插件系统 -->
+  <depend>tf2_ros</depend>                   <!-- 原tf2_ros -->
+  <depend>nav2_costmap_2d</depend>           <!-- 原costmap_2d -->
+  
+  <!-- 消息类型：与原ROS1代码一致 -->
+  <depend>nav_msgs</depend>                  <!-- 原nav_msgs -->
+  <depend>geometry_msgs</depend>             <!-- 原geometry_msgs -->
+  <depend>visualization_msgs</depend>        <!-- 原visualization_msgs -->
+  
+  <!-- 数学库：明确依赖 -->
+  <depend>eigen</depend>                     <!-- 矩阵计算 -->
+  <depend>libosqp-dev</depend>               <!-- MPC求解器 -->
+  
+  <!-- 项目内依赖：与原代码一致 -->
+  <depend>controller</depend>                <!-- 基类包 -->
+  <depend>common</depend>                    <!-- 几何工具 -->
+  <depend>system_config</depend>             <!-- protobuf配置 -->
+
+  <!-- 测试依赖（可选，但推荐） -->
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <!-- 导出：明确构建类型 -->
+  <export>
+    <build_type>ament_cmake</build_type>
+    <nav2_core plugin="${prefix}/plugins.xml" />
+  </export>
+</package>
+

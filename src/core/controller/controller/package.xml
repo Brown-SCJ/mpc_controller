@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<package format="3">            <!-- 升级format 2→3，推荐但非强制 -->
+
+  <name>controller</name>
+  <version>2.0.0</version>      <!-- 版本升级，明确这是ROS2版本 -->
+  <description>Controller Base Class for ROS2</description>
+
+  <maintainer email="913982779@qq.com">winter</maintainer>
+
+  <license>GPL3</license>       <!-- 与原代码一致 -->
+
+  <!-- 构建工具：catkin→ament_cmake（必须） -->
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- 依赖项：与原代码一对一映射（无遗漏） -->
+  
+  <!-- angles：ROS1和ROS2都存在 -->
+  <depend>angles</depend>
+  
+  <!-- costmap_2d → nav2_costmap_2d（功能等价） -->
+  <depend>nav2_costmap_2d</depend>
+  
+  <!-- geometry_msgs：保持不变 -->
+  <depend>geometry_msgs</depend>
+  
+  <!-- roscpp → rclcpp（必须） -->
+  <depend>rclcpp</depend>
+  
+  <!-- common：您的工具包 -->
+  <depend>common</depend>
+  
+  <!-- system_config：您的配置包 -->
+  <depend>system_config</depend>
+  
+  <!-- 注意：base_local_planner在ROS2中已移除 -->
+  <!-- 其功能已在controller.cpp中用odom订阅替代 -->
+
+  <!-- 导出：明确构建类型（必须） -->
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
+
