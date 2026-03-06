@@ -8,7 +8,7 @@
 
 1.1.1 按照「 [深圳北理莫斯科大学 北极熊战队 2025 赛季哨兵导航仿真/实车包](https://github.com/SMBU-PolarBear-Robotics-Team/pb2025_sentry_nav)  」的 readme.md 中的 2.2.1~2.2.3 配置环境
 
-​	  **注意：**在2.2.1中需要安装「 配套仿真包：[rmu_gazebo_simulator](https://github.com/SMBU-PolarBear-Robotics-Team/rmu_gazebo_simulator) 」，且也需要按照该仿真包中的 2.2.1~2.2.3 配置环境。
+​	  **注意**：在2.2.1中需要安装「 配套仿真包：[rmu_gazebo_simulator](https://github.com/SMBU-PolarBear-Robotics-Team/rmu_gazebo_simulator) 」，且也需要按照该仿真包中的 2.2.1~2.2.3 配置环境。
 
 1.1.2 安装 git
 
@@ -116,4 +116,5 @@ colcon build --packages-select mpc_controller
   ```
 
   
+
 
