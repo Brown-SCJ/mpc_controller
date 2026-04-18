@@ -21,7 +21,7 @@
 #include <unsupported/Eigen/KroneckerProduct>
 #include <unsupported/Eigen/MatrixFunctions>
 #include <pluginlib/class_list_macros.hpp>
-#include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
+#include <tf2_geometry_msgs/tf2_geometry_msgs.h>
 
 #include "common/util/log.h"
 #include "common/util/visualizer.hpp"
@@ -51,12 +51,12 @@ MPCController::MPCController()
 }
 
 void MPCController::configure(
-    const rclcpp_lifecycle::LifecycleNode::WeakPtr & parent,
+    const rclcpp_lifecycle::LifecycleNode::SharedPtr & parent,
     std::string name,
-    std::shared_ptr<tf2_ros::Buffer> tf,
-    std::shared_ptr<nav2_costmap_2d::Costmap2DROS> costmap_ros) {
+    const std::shared_ptr<tf2_ros::Buffer> & tf,
+    const std::shared_ptr<nav2_costmap_2d::Costmap2DROS> & costmap_ros) {
   
-  auto node = parent.lock();
+  auto node = parent; //.lock();
   if (!node) {
     throw std::runtime_error("Failed to lock node in MPCController::configure");
   }
@@ -259,18 +259,18 @@ void MPCController::setPlan(const nav_msgs::msg::Path & path) {
   }
 }
 
-void MPCController::setSpeedLimit(const double & speed_limit, const bool & percentage) {
-  RCLCPP_INFO(logger_, "Setting speed limit: %.2f (percentage: %s)", 
-              speed_limit, percentage ? "true" : "false");
-  // 可根据需要实现速度限制逻辑
-  speed_limit_ = speed_limit;
-  is_percentage_ = percentage;
-}
+// void MPCController::setSpeedLimit(const double & speed_limit, const bool & percentage) {
+//   RCLCPP_INFO(logger_, "Setting speed limit: %.2f (percentage: %s)", 
+//               speed_limit, percentage ? "true" : "false");
+//   // 可根据需要实现速度限制逻辑
+//   speed_limit_ = speed_limit;
+//   is_percentage_ = percentage;
+ //}
 
 geometry_msgs::msg::TwistStamped MPCController::computeVelocityCommands(
     const geometry_msgs::msg::PoseStamped & pose,
-    const geometry_msgs::msg::Twist & velocity,
-    nav2_core::GoalChecker * goal_checker) {
+    const geometry_msgs::msg::Twist & velocity/*,
+    nav2_core::GoalChecker * goal_checker */) {
   
   if (!initialized_) {
     RCLCPP_ERROR(logger_, "MPC Controller has not been configured");
@@ -606,25 +606,25 @@ geometry_msgs::msg::TwistStamped MPCController::computeVelocityCommands(
     //         cmd_vel.twist.linear.x, cmd_vel.twist.linear.y, cmd_vel.twist.angular.z);
             
   // nav2兼容性：使用GoalChecker检查是否到达目标
-  if (goal_checker && !goal_reached_) {
-    geometry_msgs::msg::PoseStamped robot_pose_stamped;
-    robot_pose_stamped.header = robot_pose_map.header;
-    robot_pose_stamped.pose = robot_pose_map.pose;
+  // if (goal_checker && !goal_reached_) {
+  //   geometry_msgs::msg::PoseStamped robot_pose_stamped;
+  //   robot_pose_stamped.header = robot_pose_map.header;
+  //   robot_pose_stamped.pose = robot_pose_map.pose;
     
-    geometry_msgs::msg::PoseStamped goal_pose_stamped;
-    goal_pose_stamped.header = global_plan_.back().header;
-    goal_pose_stamped.pose.position.x = goal_x_;
-    goal_pose_stamped.pose.position.y = goal_y_;
-    goal_pose_stamped.pose.orientation = tf2::toMsg(tf2::Quaternion(tf2::Vector3(0, 0, 1), goal_theta_));
+  //   geometry_msgs::msg::PoseStamped goal_pose_stamped;
+  //   goal_pose_stamped.header = global_plan_.back().header;
+  //   goal_pose_stamped.pose.position.x = goal_x_;
+  //   goal_pose_stamped.pose.position.y = goal_y_;
+  //   goal_pose_stamped.pose.orientation = tf2::toMsg(tf2::Quaternion(tf2::Vector3(0, 0, 1), goal_theta_));
     
-    if (goal_checker->isGoalReached(robot_pose_stamped.pose, goal_pose_stamped.pose, velocity)) {
-      goal_reached_ = true;
-      cmd_vel.twist.linear.x = 0.0;
-      cmd_vel.twist.linear.y = 0.0;
-      cmd_vel.twist.angular.z = 0.0;
-      RCLCPP_INFO(logger_, "Goal reached according to nav2 GoalChecker");
-    }
-  }
+  //   if (goal_checker->isGoalReached(robot_pose_stamped.pose, goal_pose_stamped.pose, velocity)) {
+  //     goal_reached_ = true;GoalC
+  //     cmd_vel.twist.linear.x = 0.0;
+  //     cmd_vel.twist.linear.y = 0.0;
+  //     cmd_vel.twist.angular.z = 0.0;
+  //     RCLCPP_INFO(logger_, "Goal reached according to nav2 GoalChecker");
+    //}
+  //}
       
 // ==================== 可视化逻辑 (MarkerArray 打包版) ====================
   // 只有当有人订阅时才计算，节省算力
