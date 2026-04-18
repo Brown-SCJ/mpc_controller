@@ -1,5 +1,5 @@
 #include <tf2/utils.h>
-#include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
+#include <tf2_geometry_msgs/tf2_geometry_msgs.h>
 
 #include "common/geometry/angles.h"
 #include "common/geometry/point.h"
@@ -24,12 +24,12 @@ Controller::~Controller() {
 }
 
 void Controller::configure(
-    const rclcpp_lifecycle::LifecycleNode::WeakPtr & parent,
+    const rclcpp_lifecycle::LifecycleNode::SharedPtr & parent,
     std::string name,
-    std::shared_ptr<tf2_ros::Buffer> tf,
-    std::shared_ptr<nav2_costmap_2d::Costmap2DROS> costmap_ros) {
+    const std::shared_ptr<tf2_ros::Buffer> & tf,
+    const std::shared_ptr<nav2_costmap_2d::Costmap2DROS> & costmap_ros) {
   
-  auto node = parent.lock();
+  auto node = parent; //.lock();
   if (!node) {
     throw std::runtime_error("Failed to lock node in Controller::configure");
   }
@@ -57,9 +57,9 @@ void Controller::deactivate() {
   RCLCPP_INFO(logger_, "Controller deactivated");
 }
 
-void Controller::setSpeedLimit(const double & speed_limit, const bool & percentage) {
-  RCLCPP_INFO(logger_, "Speed limit: %.2f (%s)", speed_limit, percentage ? "percentage" : "absolute");
-}
+// void Controller::setSpeedLimit(const double & speed_limit, const bool & percentage) {
+//   RCLCPP_INFO(logger_, "Speed limit: %.2f (%s)", speed_limit, percentage ? "percentage" : "absolute");
+// }
 
 double Controller::getYawAngle(geometry_msgs::msg::PoseStamped& ps) {
   return tf2::getYaw(ps.pose.orientation);
